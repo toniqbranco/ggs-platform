@@ -22,7 +22,7 @@ for (const locale of ["es", "en"]) {
         if (!["GET", "HEAD"].includes(request.method()))
           mutations.push(request.url());
       });
-      await page.goto(`/${locale}/${area}`);
+      await page.goto(`/${locale}/${area}/pilot`);
       await expect(page).toHaveTitle(
         locale === "es" ? /Solo por invitación/ : /Invitation only/,
       );
@@ -82,7 +82,7 @@ for (const locale of ["es", "en"]) {
 test("pilot policy and restricted-message navigation retain the current page when switching language", async ({
   page,
 }) => {
-  await page.goto("/en/streamer");
+  await page.goto("/en/streamer/pilot");
   await page.getByRole("link", { name: "How access will work" }).click();
   await expect(page).toHaveURL(/\/en\/pilot$/);
   await page.getByRole("link", { name: "ES — Español", exact: true }).click();
@@ -108,7 +108,7 @@ test("untrusted browser flags and a return URL cannot activate sign-in or redire
     localStorage.setItem("pilot-approved", "true");
   });
   await page.goto(
-    "/en/streamer?role=owner&invited=true&next=https%3A%2F%2Fexample.invalid",
+    "/en/streamer/pilot?role=owner&invited=true&next=https%3A%2F%2Fexample.invalid",
   );
   await expect(page.locator("[data-pilot-entry]")).toHaveAttribute(
     "data-pilot-entry",

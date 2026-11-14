@@ -42,7 +42,7 @@ export const pages = [
     path: "/es/streamer",
     locale: "es",
     shell: "streamer",
-    title: "Tu voz. Tu horizonte.",
+    title: "BUSCAMOS TALENTO.NO INFLUENCERS.",
   },
   {
     path: "/en",
@@ -54,6 +54,6 @@ export const pages = [
     path: "/en/streamer",
     locale: "en",
     shell: "streamer",
-    title: "Your voice. Your horizon.",
+    title: "WE’RE LOOKING FOR TALENT.NOT INFLUENCERS.",
   },
 ];

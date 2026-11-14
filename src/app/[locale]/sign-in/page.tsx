@@ -75,7 +75,7 @@ export default async function SignIn({
           <p className="auth-message">{copy.offline}</p>
         )}
         <p>{copy.boundary}</p>
-        <a href={"/" + locale + "/streamer"}>{copy.back}</a>
+        <a href={"/" + locale + "/streamer/pilot"}>{copy.back}</a>
       </section>
     </Shell>
   );

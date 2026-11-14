@@ -43,6 +43,26 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/:locale(en|es)",
+          destination: "/stream-talents/:locale-home.html",
+        },
+        {
+          source: "/:locale(en|es)/streamer",
+          destination: "/stream-talents/:locale-streamer.html",
+        },
+        {
+          source: "/:locale(en|es)/brands",
+          destination: "/stream-talents/:locale-brands.html",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
       { source: "/", destination: `/${defaultLocale}`, permanent: false },

@@ -59,7 +59,8 @@ test("language switching preserves the shell and subsequent navigation preserves
     .getByRole("link", { name: "Streamers" })
     .click();
   await expect(page).toHaveURL(/\/en\/streamer$/);
-  await page.getByRole("link", { name: "ES — Español", exact: true }).click();
+  await page.locator(".home-language summary").click();
+  await page.getByRole("link", { name: "Español", exact: true }).click();
   await expect(page).toHaveURL(/\/es\/streamer$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
 });
@@ -76,11 +77,11 @@ test("keyboard skip link focuses the seven-section homepage", async ({
   await expect(page.getByRole("main")).toBeFocused();
   await expect(page.getByRole("main").getByRole("region")).toHaveCount(7);
   await expect(
-    page.getByRole("button", { name: "I am a streamer" }),
-  ).toBeDisabled();
+    page.getByRole("link", { name: "I am a streamer" }),
+  ).toHaveAttribute("href", "/en/streamer");
   await expect(
-    page.getByRole("button", { name: "I am a brand" }),
-  ).toBeDisabled();
+    page.getByRole("link", { name: "I am a brand" }),
+  ).toHaveAttribute("href", "/en/brands");
 });
 
 test("reduced-motion preference suppresses entrance animation", async ({
