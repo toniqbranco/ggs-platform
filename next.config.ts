@@ -47,6 +47,10 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         {
+          source: "/:locale(en|es)/how-it-works",
+          destination: "/stream-talents/:locale-how-it-works.html",
+        },
+        {
           source: "/:locale(en|es)",
           destination: "/stream-talents/:locale-home.html",
         },

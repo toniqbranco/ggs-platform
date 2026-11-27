@@ -1,0 +1,135 @@
+.flow-main {
+  --flow-yellow: #e2ff3e;
+  --flow-ink: var(--home-text);
+  --flow-muted: var(--home-muted);
+}
+.flow-hero {
+  max-width: 58rem;
+  padding-block: clamp(4rem, 10vw, 8rem) clamp(2rem, 6vw, 4rem);
+}
+.flow-kicker {
+  margin: 0 0 1rem;
+  font-size: .875rem;
+  font-weight: 750;
+  letter-spacing: .085em;
+  color: var(--home-accent-text, var(--flow-yellow));
+}
+.flow-hero h1, .flow-closing h2 {
+  font-size: clamp(3rem, 8.5vw, 7.8rem);
+  font-weight: 850;
+  line-height: .95;
+  letter-spacing: -.055em;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.flow-hero > p:last-child {
+  margin-top: 1.25rem;
+  max-width: 38ch;
+  font-size: clamp(1.125rem, 2vw, 1.55rem);
+  line-height: 1.5;
+  color: var(--flow-muted);
+}
+.flow-journey {
+  position: relative;
+  isolation: isolate;
+  padding-block: 2rem;
+}
+.flow-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: -1;
+}
+.flow-path path {
+  fill: none;
+  stroke: var(--flow-yellow);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.flow-base { stroke-width: 1.5; opacity: .18; }
+.flow-trace { stroke-width: 2; opacity: .9; filter: drop-shadow(0 0 5px #e2ff3e88); }
+.flow-pulse { stroke-width: 4; filter: drop-shadow(0 0 8px #e2ff3e); }
+.flow-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.75rem .65rem 3.5rem 1.75rem;
+}
+.flow-copy { min-width: 0; }
+.flow-copy .flow-kicker {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  line-height: 1.4;
+}
+.flow-kicker span {
+  font-variant-numeric: tabular-nums;
+  font-size: .95rem;
+  letter-spacing: 0;
+}
+.flow-copy h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.1vw, 4.3rem);
+  font-weight: 850;
+  letter-spacing: -.04em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+.flow-copy > p:last-child {
+  color: var(--flow-muted);
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+  line-height: 1.65;
+  margin: 1rem 0 0;
+  max-width: 43ch;
+}
+.flow-image {
+  margin: 0;
+  position: relative;
+  border-radius: 1rem;
+  aspect-ratio: 1.2;
+  overflow: hidden;
+  background: #242823;
+}
+.flow-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.flow-dashboard {
+  position: absolute;
+  inset: auto .6rem .6rem;
+  background: #141712ed;
+  color: #f7f8f2;
+  border: 1px solid #52594c;
+  border-radius: .65rem;
+  padding: .7rem;
+}
+.flow-dashboard-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; justify-content: space-between; font-size: .875rem; }
+.flow-dashboard-title small { color: #babdb4; font-size: .75rem; }
+.flow-dashboard dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin: .75rem 0 0; }
+.flow-dashboard dt { font-size: .75rem; color: #babdb4; line-height: 1.2; }
+.flow-dashboard dd { color: #e2ff3e; font-size: clamp(1.1rem, 2vw, 1.75rem); font-weight: 750; margin: .35rem 0 0; }
+.flow-stage.is-active .flow-image { animation: flow-arrive .75s ease-out both; }
+@keyframes flow-arrive { from { transform: translateY(10px); opacity: .8; } to { transform: translateY(0); opacity: 1; } }
+.flow-closing {
+  text-align: center;
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+.flow-closing h2 { font-size: clamp(2.5rem, 7vw, 6.5rem); }
+.flow-closing h2 span { color: var(--home-accent-text, var(--flow-yellow)); }
+.flow-closing p { font-weight: 700; letter-spacing: .08em; margin: 1.25rem 0 1.6rem; }
+.flow-closing .home-cta { min-height: 3.5rem; padding-inline: 1.5rem; }
+html[data-home-theme="light"] .flow-base { stroke: #9baa51; opacity: .3; }
+html[data-home-theme="light"] .flow-trace { stroke: #b2cc00; }
+@media (min-width: 761px) {
+  .flow-hero { text-align: center; margin-inline: auto; }
+  .flow-hero > p:last-child { margin-inline: auto; }
+  .flow-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(4rem, 9vw, 9rem); padding: clamp(2.2rem, 5vw, 5rem) 1.5rem; }
+  .flow-stage:nth-of-type(even) .flow-image { grid-area: 1 / 1; }
+  .flow-stage:nth-of-type(even) .flow-copy { grid-area: 1 / 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-stage.is-active .flow-image { animation: none; }
+  .flow-pulse { display: none; }
+}
